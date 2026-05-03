@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>许雅宁，嫁给我好吗？</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:#0a0a1a;overflow:hidden;font-family:"STKaiti","SimSun",serif;color:#fff;}
+
+.hearts-container{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:1;}
+
+.falling-heart{
+  position:absolute;top:-10%;
+  color:#ff4d6d;font-size:22px;
+  animation:fall linear infinite;
+  opacity:.9;
+}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg);}}
+
+.big-heart-container{
+  position:absolute;top:30%;left:50%;
+  transform:translate(-50%,-50%);
+  z-index:2;text-align:center;
+}
+.big-heart{
+  font-size:160px;color:#ff1a4c;
+  text-shadow:0 0 30px #ff3366,0 0 60px #ff6699,0 0 90px #ff99b3;
+  animation:pulse 1.2s ease-in-out infinite;
+}
+.name{font-size:32px;margin-top:18px;color:#ffccd5;letter-spacing:6px;}
+
+.text-container{
+  position:absolute;bottom:8%;
+  width:82%;left:9%;
+  font-size:20px;line-height:2;
+  letter-spacing:1px;
+  white-space:pre-wrap;
+  text-align:center;
+  overflow:hidden;z-index:2;
+  min-height:200px;
+}
+.sentence{
+  opacity:0;
+  margin:12px 0;
+  transform:translateY(20px);
+  animation:fadeInUp 0.8s forwards;
+}
+@keyframes pulse{
+  0%,100%{transform:scale(1);}
+  50%{transform:scale(1.2);}
+}
+@keyframes fadeInUp{
+  to{opacity:1;transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+<div class="hearts-container" id="hc"></div>
+
+<div class="big-heart-container">
+  <div class="big-heart">❤</div>
+  <div class="name">许雅宁</div>
+</div>
+
+<div class="text-container" id="text"></div>
+
+<script>
+// 密集爱心雨
+const hc=document.getElementById("hc");
+setInterval(()=>{
+  const d=document.createElement("div");
+  d.className="falling-heart";
+  d.innerHTML="❤";
+  d.style.left=Math.random()*100+"vw";
+  d.style.fontSize=(Math.random()*22+14)+"px";
+  d.style.animationDuration=(Math.random()*2+3)+"s";
+  hc.appendChild(d);
+  setTimeout(()=>d.remove(),6000);
+},120);
+
+// 逐句出现的情话
+const sentences = [
+  "老婆大人，许雅宁，这是我人生中写过最不冷静的一段代码。",
+  "从遇见你的那天起，我的世界就像被按下了重启键。",
+  "所有过去的规则、逻辑、理性，在你面前全部失灵。",
+  "我要娶你。这三个字，不是一时冲动，是我深思熟虑的唯一答案。",
+  "以前我觉得日子能凑合过就行，",
+  "可你一笑，我突然想要车、想要房、想要全世界最好的生活，",
+  "全都捧到你面前，一样都不许少。",
+  "我们才刚认识，但我已经不想等了。",
+  "我不管什么循序渐进，什么慢慢来。",
+  "我只知道：这一生，非你不可。",
+  "许雅宁，生日快乐。",
+  "答应我，好不好？",
+  "让我做那个宠你一辈子的男人。❤"
+];
+
+let currentIndex = 0;
+const textContainer = document.getElementById("text");
+
+function showNextSentence() {
+  if (currentIndex >= sentences.length) return;
+  
+  const sentence = document.createElement("div");
+  sentence.className = "sentence";
+  sentence.textContent = sentences[currentIndex];
+  textContainer.appendChild(sentence);
+  
+  // 每句之间的时间间隔（毫秒）
+  let delay = 1800;
+  if (currentIndex === sentences.length - 1) {
+    delay = 9999999; // 最后一句停留很久
+  } else if (sentences[currentIndex].includes("❤")) {
+    delay = 3000; // 有爱心的句子多停留
+  } else if (sentences[currentIndex].length < 10) {
+    delay = 1200; // 短句子停留短些
+  }
+  
+  currentIndex++;
+  setTimeout(showNextSentence, delay);
+}
+
+// 开始逐句显示
+setTimeout(showNextSentence, 1000);
+</script>
+</body>
+</html>
